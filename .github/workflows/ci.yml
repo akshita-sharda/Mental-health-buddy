@@ -1,0 +1,49 @@
+name: Universe Buddy frontend checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: universe-buddy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: universe-buddy/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run test:render
+      - run: npm run build
+
+  # Backend tests. The server needs the built frontend in website/dist, so build and sync it first.
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: universe-buddy/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: website/requirements.txt
+      - run: npm --prefix universe-buddy ci --no-audit --no-fund
+      - run: npm --prefix universe-buddy run build
+      - run: node universe-buddy/scripts/sync-python-site.mjs
+      - run: python -m pip install -r website/requirements.txt
+      - run: python -m website.export_content
+      - run: python -m unittest website.test_companion_style website.test_experience website.test_features website.test_server -v

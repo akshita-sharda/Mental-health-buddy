@@ -1,0 +1,14 @@
+{
+  "name": "universe-buddy-project",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "setup": "npm --prefix universe-buddy ci",
+    "dev": "npm --prefix universe-buddy run dev",
+    "build": "npm --prefix universe-buddy run build",
+    "build:website": "npm --prefix universe-buddy run build && npm --prefix universe-buddy run sync:website",
+    "test": "npm --prefix universe-buddy test",
+    "test:render": "npm --prefix universe-buddy run test:render",
+    "preview": "npm --prefix universe-buddy run preview"
+  }
+}

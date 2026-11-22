@@ -1,0 +1,79 @@
+/* Cozy dark: deep plum and amber, like a room lit by one candle.
+   Loaded after every other stylesheet. Light theme is untouched. Motion is switched off by
+   [data-motion=off] and prefers-reduced-motion, and the candle glow follows that too. */
+
+:root:not([data-theme=light]){
+  --bg:#1b1018;
+  --text:#f8ebdd;
+  --muted:#d6c2ba;
+  --subtle:#bea8a2;
+  --accent:#f3b977;
+  --blue:#f0c4a8;
+  --peach:#ffb08f;
+  --mint:#cfe2a8;
+  --border:#f3b97729;
+  --glass:linear-gradient(145deg,#ffe3c516,#ffe3c506);
+  --panel:#2b1a27d0;
+  --input:#190d1670;
+  --shadow:0 24px 70px #0b050a55;
+  --focus:#f3b977;
+}
+
+/* a softer, rounder, warmer voice for headings */
+h1,h2,h3{font-family:'Fraunces','DM Sans',Georgia,serif;font-weight:500;letter-spacing:-.015em}
+.page-heading h1{letter-spacing:-.02em}
+.handwritten{color:var(--accent)}
+
+/* rounder shapes everywhere */
+.glass{border-radius:34px}
+input,textarea,select{border-radius:22px}
+.button,.mood-trigger{border-radius:100px}
+.crisis-card,.inline-notice{border-radius:24px}
+
+/* buttons: warm amber instead of cold lavender */
+:root:not([data-theme=light]) .button{
+  background:linear-gradient(145deg,#f8cf94,#eca766);
+  color:#35192a;
+  border-color:#ffd9a455;
+  box-shadow:inset 0 1px 0 #ffffff55,0 6px 26px #f3a55c26;
+}
+:root:not([data-theme=light]) .button:hover{box-shadow:inset 0 1px 0 #ffffff55,0 8px 34px #f3a55c44}
+:root:not([data-theme=light]) .button.secondary{background:var(--glass);color:var(--text);border-color:var(--border);box-shadow:none}
+::selection{background:#f3b97745}
+
+/* the sky becomes a room: plum glow, amber pool of light, rosy corners */
+.aurora-c{background:#f3a15f}
+.star{background:#ffe6c4}
+.grain{opacity:.075} /* a little paper-like texture */
+
+/* a candle-like glow that rests at the bottom of the screen and flickers very gently */
+.atmosphere::after{
+  content:'';position:absolute;left:50%;bottom:-18vh;width:min(120vw,1100px);height:60vh;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 100%,#f7b46a48 0%,#e7894a22 38%,transparent 70%);
+  animation:candle 7s ease-in-out infinite alternate;pointer-events:none;
+}
+@keyframes candle{
+  0%{opacity:.78;transform:translateX(-50%) scale(1)}
+  35%{opacity:.95;transform:translateX(-50%) scale(1.02)}
+  70%{opacity:.84;transform:translateX(-50%) scale(.99)}
+  100%{opacity:1;transform:translateX(-50%) scale(1.03)}
+}
+[data-hour=late] .atmosphere::after,[data-winddown] .atmosphere::after{opacity:.55;animation-duration:11s}
+[data-motion=off] .atmosphere::after{animation:none;opacity:.85}
+@media (prefers-reduced-motion:reduce){.atmosphere::after{animation:none;opacity:.85}}
+
+/* the companion's halo glows like a small lantern */
+.companion-halo{background:radial-gradient(circle,#f3b97738,#e58fb01c 48%,transparent 70%)}
+
+/* trusted contact */
+.trusted-contact{display:flex;gap:20px;align-items:flex-start;padding:28px 30px;margin:0 0 26px}
+.trusted-body{flex:1;min-width:0}
+.trusted-body h2{margin:0 0 8px;font-size:clamp(20px,2.4vw,26px)}
+.trusted-body form{display:grid;gap:4px}
+.trusted-body .field-label input{display:block;width:100%;margin-top:6px}
+.trusted-name{font-family:'Fraunces',Georgia,serif;font-size:22px;color:var(--text);margin:2px 0 14px}
+.trusted-actions,.trusted-quick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 4px}
+.trusted-error{color:var(--peach);font-size:13px;margin:10px 0 0}
+.trusted-quick{margin:10px 0 6px}
+.trusted-quick .button{min-height:44px;padding:10px 20px}
+@media (max-width:560px){.trusted-contact{flex-direction:column;padding:22px 20px}.trusted-actions .button{flex:1 1 100%}}

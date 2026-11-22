@@ -1,0 +1,5 @@
+-r requirements.txt
+# Use Python 3.11 or 3.12 in a separate virtual environment for model inference.
+tensorflow>=2.16,<2.21
+opencv-python-headless>=4.10,<5
+numpy>=1.26,<3
