@@ -17,7 +17,7 @@ globalThis.matchMedia = () => ({ matches: true, addEventListener() {}, removeEve
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 const results = [];
 try {
-  for (const [page, route, heading] of [
+  for (const [page, route, heading, module = page] of [
     ['Landing', '/', 'a universe'],
     ['Onboarding', '/meet', 'every universe needs a name'],
     ['Space', '/space', 'come as you are'],
@@ -26,11 +26,11 @@ try {
     ['Settings', '/settings', 'your universe. your rules'],
     ['Privacy', '/privacy', 'honest boundaries'],
     ['Help', '/help', 'people in your corner'],
-    ['Help contact card', '/help', 'someone you trust, one tap away'],
-    ['Help 181', '/help', 'Women Helpline 181'],
-    ['Help 1098', '/help', 'Child Helpline 1098'],
+    ['Help contact card', '/help', 'someone you trust, one tap away', 'Help'],
+    ['Help 181', '/help', 'Women Helpline 181', 'Help'],
+    ['Help 1098', '/help', 'Child Helpline 1098', 'Help'],
   ]) {
-    const { default: Page } = await server.ssrLoadModule(`/src/pages/${page}.tsx`);
+    const { default: Page } = await server.ssrLoadModule(`/src/pages/${module}.tsx`);
     const html = renderToString(React.createElement(MemoryRouter, { initialEntries: [route] }, React.createElement(Page)));
     assert.ok(html.includes(heading), `${page}: expected heading missing`);
     assert.ok(html.includes('<h1'), `${page}: accessible main heading missing`);
