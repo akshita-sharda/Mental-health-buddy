@@ -2,6 +2,8 @@
 
 **A little universe for breathing room, conversation, and being yourself.**
 
+<p align="center"><img src="docs/screenshots/home.jpg" width="90%" alt="Universe Buddy home screen: a 3D companion called Nova under the headline 'a universe that feels like you'"></p>
+
 [![Frontend checks](https://github.com/akshita-sharda/Mental-health-buddy/actions/workflows/ci.yml/badge.svg)](https://github.com/akshita-sharda/Mental-health-buddy/actions/workflows/ci.yml)
 
 Mental Health Buddy is a wellbeing companion project by [Akshita Sharda](https://github.com/akshita-sharda), presented through its current **Universe Buddy** interface. It brings together an interactive 3D character, temporary conversations, guided breathing, grounding activities, and browser-generated soundscapes.
