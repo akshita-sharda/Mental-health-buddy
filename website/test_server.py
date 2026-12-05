@@ -43,13 +43,18 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(err.exception.status_code, 403)
 
     def test_website_and_assets(self):
-        self.assertTrue(Path(server.index().path).is_file())
-        self.assertTrue((server.ROOT / 'dist/assets/style.css').is_file())
-        self.assertTrue((server.ROOT / 'dist/assets/app.js').is_file())
         import re
-        html = (server.ROOT / 'dist/index.html').read_text(encoding='utf-8')
-        paths = re.findall(r'(?:href|src)="(/assets/[^"]+)"',html)
-        self.assertTrue(all((server.ROOT/'dist'/p.lstrip('/')).is_file() for p in paths))
+        self.assertTrue(Path(server.index().path).is_file())
+        dist = server.ROOT / 'dist'
+        html = (dist / 'index.html').read_text(encoding='utf-8')
+        # The Vite build emits hashed file names (index-abc123.js), so check what
+        # index.html actually references instead of fixed names like app.js.
+        paths = re.findall(r'(?:href|src)="(/assets/[^"]+)"', html)
+        self.assertTrue(paths, 'index.html references no built assets')
+        for p in paths:
+            self.assertTrue((dist / p.lstrip('/')).is_file(), f'missing built asset: {p}')
+        self.assertTrue(any(p.endswith('.js') for p in paths), 'no script referenced')
+        self.assertTrue(any(p.endswith('.css') for p in paths), 'no stylesheet referenced')
 
 
 if __name__ == '__main__':
